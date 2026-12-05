@@ -7,7 +7,7 @@
 calcValidGS(datasource = "FRA2025", indicator = "relative")
 }
 \arguments{
-\item{datasource}{Currently only  available for the "FAO" source}
+\item{datasource}{"FRA2025"}
 
 \item{indicator}{type of indicator (relative or absolute)}
 }
@@ -15,7 +15,8 @@ calcValidGS(datasource = "FRA2025", indicator = "relative")
 List of magpie object with growing stock
 }
 \description{
-Returns historical FRA 2025 growing stock in million m3
+Returns historical FRA 2025 growing stock: reported totals in million m3 (absolute) or m3 per ha (relative,
+gap-filled as the MAgPIE calibration targets, see mrcommons calcGrowingStockFRA)
 }
 \author{
 Abhijeet Mishra

@@ -1,8 +1,9 @@
 #' calcValidGS
 #'
-#' Returns historical FRA 2025 growing stock in million m3
+#' Returns historical FRA 2025 growing stock: reported totals in million m3 (absolute) or m3 per ha (relative,
+#' gap-filled as the MAgPIE calibration targets, see mrcommons calcGrowingStockFRA)
 #'
-#' @param datasource Currently only  available for the "FAO" source
+#' @param datasource "FRA2025"
 #' @param indicator type of indicator (relative or absolute)
 #' @return List of magpie object with growing stock
 #' @author Abhijeet Mishra
@@ -42,9 +43,9 @@ calcValidGS <- function(datasource = "FRA2025", indicator = "relative") {
       getNames(out) <- FRAnames(getNames(out))
       # same convention as the MAgPIE calibration targets: countries
       # without a stock entry are filled, countries without any value get no weight
-      for (category in c("plantation", "other_planted", "nat_reg")) {
+      for (category in c("plantation", "other_planted", "nat_reg", "planted", "forest")) {
         filled <- calcOutput("GrowingStockFRA", category = category, indicator = "per_ha", aggregate = FALSE)
-        out[, getYears(filled), FRAnames(category)] <- filled
+        out[, , FRAnames(category)] <- filled[getItems(out, 1), getYears(out), ]
       }
       unit <- "m3/ha"
       weight <- collapseNames(readSource("FRA2025", subtype = "forest_area", convert = TRUE))
