@@ -7,7 +7,7 @@
 calcValidGS(datasource = "FRA2025", indicator = "relative")
 }
 \arguments{
-\item{datasource}{Currently only  available for the "FAO" source}
+\item{datasource}{"FRA2025"}
 
 \item{indicator}{type of indicator (relative or absolute)}
 }
@@ -15,7 +15,16 @@ calcValidGS(datasource = "FRA2025", indicator = "relative")
 List of magpie object with growing stock
 }
 \description{
-Returns historical FRA 2025 growing stock in million m3
+Returns historical FRA 2025 growing stock: reported totals in million m3 (absolute) or m3 per ha (relative).
+Relative values use the years a country reports, without entries named in mrcommons'
+growingStockFRAexclusions.csv (copies, no method, not representative, years before a series break) and without
+planted-forest entries that copy the naturally regenerating value. Where a country gives no natural-forest or
+plantation value and plantations (planted forest for the natural value) hold under 1 percent of its forest, the
+whole-forest value stands in for natural forest and forest excluding plantations. A region, and World, gets a value
+in a year where such countries hold more than half of the category area (\code{\link{toolAggregateCovered}}).
+The entry rules are those of mrcommons' toolGrowingStockEntries, shared with calcGrowingStockFRA, which fills
+every year; here only reported values count, the copy test runs over all reporting years, and forest also drops
+the countries whose naturally regenerating entry is excluded.
 }
 \author{
 Abhijeet Mishra

@@ -261,7 +261,7 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
 
   # Growing Stocks
   calcOutput("ValidGS", datasource = "FRA2025", aggregate = aggregate, indicator = "relative",
-             file = valfile, append = TRUE, try = TRUE)
+             file = valfile, append = TRUE, warnNA = FALSE, try = TRUE)
   calcOutput("ValidGS", datasource = "FRA2025", aggregate = aggregate, indicator = "absolute",
              file = valfile, append = TRUE, try = TRUE)
 
@@ -294,12 +294,13 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
              file = valfile, append = TRUE, try = TRUE) # ready
   calcOutput(type = "ValidCumulativeCarbonLTS", datasource = "Johnston_Radeloff_P", aggregate = FALSE,
              file = valfile, append = TRUE, try = TRUE) # ready
-  calcOutput(type = "ValidEmisLucGasser", subtype = "bookkeeping", aggregate = aggregate,
-             file = valfile, append = TRUE, try = TRUE) # ready
-  # regional bookkeeping band (BLUE / OSCAR / H&N, ex-peatland); regions only, the World cloud is
-  # covered by ValidGlobalCarbonBudget
-  calcOutput(type = "ValidGCBcountry", aggregate = "region",
-             file = valfile, append = TRUE, try = TRUE) # ready
+  # land-use change CO2: the bookkeeping models of the Global Carbon Budget 2026 only
+  for (cumulative in c(FALSE, TRUE)) {
+    calcOutput(type = "ValidGCB2026", datasource = "global", cumulative = cumulative, aggregate = FALSE,
+               file = valfile, append = TRUE, try = TRUE)
+    calcOutput(type = "ValidGCB2026", datasource = "national", cumulative = cumulative, aggregate = "region",
+               file = valfile, append = TRUE, try = TRUE)
+  }
   calcOutput(type = "ValidEmissionsAFOLU", datasource = "FAO", aggregate = aggregate,
              file = valfile, append = TRUE, try = TRUE) # ready
   calcOutput(type = "ValidEmissionsAFOLU", datasource = "FAO", aggregate = aggregate, cumulative = TRUE,
@@ -309,10 +310,6 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
   calcOutput(type = "ValidEmissionsAFOLU", datasource = "EDGAR_LU", aggregate = aggregate, cumulative = TRUE,
              file = valfile, append = TRUE, try = TRUE) # ready
   calcOutput(type = "ValidEmissionsPeatland", aggregate = FALSE,
-             file = valfile, append = TRUE, try = TRUE) # ready
-  calcOutput(type = "ValidGlobalCarbonBudget", aggregate = FALSE,
-             file = valfile, append = TRUE, try = TRUE) # ready
-  calcOutput(type = "ValidGlobalCarbonBudget", aggregate = FALSE, cumulative = TRUE,
              file = valfile, append = TRUE, try = TRUE) # ready
 
   # Yield
