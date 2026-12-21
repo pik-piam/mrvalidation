@@ -7,7 +7,11 @@
 calcValidAAI(datasource = "LUH3")
 }
 \arguments{
-\item{datasource}{Currently available: \code{"LUH3"}, \code{"LUH2v2"}, and \code{"GMIA"}}
+\item{datasource}{Currently available: \code{"LUH3"}, \code{"LUH2v2"}, \code{"GMIA"},
+\code{"MAgPIEown"} (physical irrigated croparea of calcCroparea with its default
+datasource, as used for MAgPIE initialisation), and
+\code{"LandInG"} (physical irrigated croparea of calcCropareaLandInG, unscaled).
+LandInG-based sources are returned for observed LandInG years only.}
 }
 \value{
 list of magpie object with data and weight
@@ -16,5 +20,5 @@ list of magpie object with data and weight
 Returns historical area actually irrigated.
 }
 \author{
-Stephen Wirth, Anne Biewald
+Stephen Wirth, Anne Biewald, Felicitas Beier
 }

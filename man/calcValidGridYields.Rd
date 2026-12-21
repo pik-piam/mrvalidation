@@ -4,17 +4,10 @@
 \alias{calcValidGridYields}
 \title{calcValidGridYields}
 \usage{
-calcValidGridYields(
-  datasource = "downscaledFAO",
-  future = NULL,
-  physical = TRUE
-)
+calcValidGridYields(datasource = "downscaledFAO", physical = TRUE)
 }
 \arguments{
-\item{datasource}{downscaledFAO or calibratedFAO}
-
-\item{future}{if NULL no future values are returned (default).
-specify climate scenario (gcm:rcp), if future is needed}
+\item{datasource}{downscaledFAO}
 
 \item{physical}{if true (default) physical area (croparea) used for yield calculation;
 if false harvested area used for yield calculation}

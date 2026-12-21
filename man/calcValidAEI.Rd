@@ -7,7 +7,9 @@
 calcValidAEI(datasource = "LUH3")
 }
 \arguments{
-\item{datasource}{Currently available: \code{"LUH3"}, \code{"HID"}, \code{"GMIA"}, and \code{"Mehta2022"}}
+\item{datasource}{Currently available: \code{"LUH3"} (cropland irrigated at least once in the last
+20 years), \code{"HID"}, \code{"GMIA"}, \code{"Mehta2024_Siebert2013"} and
+\code{"Mehta2024_Meier2018"}}
 }
 \value{
 list of magpie object with data and weight
