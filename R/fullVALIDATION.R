@@ -231,6 +231,10 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
              file = "validation.mif", append = TRUE, try = TRUE)
   calcOutput(type = "ValidAAI", datasource = "GMIA", aggregate = aggregate,
              file = "validation.mif", append = TRUE, try = TRUE)
+  calcOutput(type = "ValidAAI", datasource = "MAgPIEown", aggregate = aggregate,
+             file = "validation.mif", append = TRUE, try = TRUE)
+  calcOutput(type = "ValidAAI", datasource = "LandInG", aggregate = aggregate,
+             file = "validation.mif", append = TRUE, try = TRUE)
 
   # Nitrogen
   calcOutput(type = "ValidNitrogenBudgetCropland", datasource = "Bodirsky", aggregate = aggregate,
@@ -256,7 +260,8 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
   calcOutput("ValidResidues", aggregate = aggregate, file = valfile, append = TRUE, try = TRUE)
 
   # Carbon Stocks
-  calcOutput("ValidCarbon", datasource = "LPJmL4_for_MAgPIE_44ac93de:GSWP3-W5E5:historical", aggregate = aggregate,
+  calcOutput("ValidCarbon", datasource = "LPJmL5:GSWP3-W5E5:historical",
+             aggregate = aggregate,
              file = valfile, append = TRUE, try = TRUE)
 
   # Growing Stocks
@@ -316,7 +321,7 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
              file = valfile, append = TRUE, try = TRUE) # ready
 
   # Yield
-  for (datasource in c("MadratLandInGFAOLUH")) {
+  for (datasource in c("MadratLandInGFAOLUH", "Ostberg2023_FAO_LUH2v2")) {
     for (faoVersion in c("join2010", "FAOpre2010", "FAOpost2010")) {
       for (physical in c(TRUE, FALSE)) {
         calcOutput(type = "ValidYield", datasource = datasource, physical = physical,
@@ -327,9 +332,11 @@ fullVALIDATION <- function(rev = 0.1, aggregate = "region+global") {
     }
   }
 
+  calcOutput(type = "ValidBEYield", aggregate = aggregate, file = valfile,
+             append = TRUE, try = TRUE)
+
   # Productivity
   calcOutput(type = "ValidTau", aggregate = aggregate, file = valfile, append = TRUE, try = TRUE)
-  calcOutput(type = "ValidLSUdensity", aggregate = aggregate, file = valfile, append = TRUE, try = TRUE)
   calcOutput(type = "ValidAgriResearchIntensity", aggregate = aggregate, datasource = "Pardey",
              file = valfile, append = TRUE, try = TRUE)
   calcOutput(type = "ValidFeedConversion", aggregate = aggregate,

@@ -13,7 +13,7 @@ calcValidYield(
 }
 \arguments{
 \item{datasource}{Specify which datasource needs to be used.
-Currently only "MadratLandInGFAOLUH" and "calibratedLPJmL" is available.}
+Currently only "MadratLandInGFAOLUH" and "Ostberg2023_FAO_LUH2v2" are available.}
 
 \item{faoVersion}{which FAO version to use (pre, post or joined 2010 data)}
 
@@ -33,7 +33,7 @@ Calculates a dataset of agricultural production out of the combined
 data of calcFAOharmonized(). Covers dry matter (DM) production.
 Also returns areas of individual crops from FAOSTAT.
 Total area can be lower or higher than arable land because of multicropping or fallow land.
-Returns yield as calculated from area area and production.
+Returns yield as calculated from area and production.
 }
 \examples{
 \dontrun{
